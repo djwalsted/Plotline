@@ -283,6 +283,9 @@ dialog.share::backdrop{background:rgba(10,20,20,.45)}
 .stage-banner a{color:#fff;font-weight:700}
 @media print{.stage-banner{display:none}}
 .sponsor-q{border:1.5px dashed var(--line);border-radius:10px;padding:12px}
+.founder{border-left:4px solid var(--accent);background:var(--surface);border-radius:0 14px 14px 0;padding:18px 18px 16px;display:grid;gap:10px;max-width:62ch}
+.founder p{font-size:1.05rem}
+.founder-sig{font-weight:700;font-size:.95rem!important}
 </style>
 </head>
 <body>
@@ -511,6 +514,9 @@ let DEMO=makeDemo();
 
 // ---------- release notes (newest first; add an entry with every release) ----------
 const RELEASES=[
+  {v:'0.18.0', date:'2026-12-06', title:'Copy that sounds like a neighbor', items:[
+    ['improved','Rewrote the site copy to sound like a neighbor, not a brochure.'],
+    ['new','A short note from the founder on why Plotline exists, on the About and developer pages.']]},
   {v:'0.17.0', date:'2026-11-09', title:'Email invitations', items:[
     ['new','People who signed up to be notified can now be emailed a survey invitation for a site near them, filtered by town or ZIP code.'],
     ['new','Every invitation includes a way to unsubscribe, and invitation links are tagged so we know which surveys email brings in.']]},
@@ -842,7 +848,7 @@ function siteCard(b){
     <div><span class="tag">${esc(b.tag)}</span></div>
     <h3 class="lettered"><span class="pin pin-sm" aria-hidden="true"><b>${esc(b.letter)}</b></span><span>${esc(b.name)}</span></h3>
     <div class="meta"><span>${esc(b.size)}</span><span>${esc(b.price)}</span><span>${esc(b.notes)}</span></div>
-    <p class="small muted"><b>What could go here?</b> ${esc(b.concept.blurb)} ${IMG[b.id]?'The picture is an illustration of one possible idea, not a real plan.':'This is one possible idea, not a real plan.'}</p>
+    <p class="small muted"><b>What could go here?</b> ${esc(b.concept.blurb)} ${IMG[b.id]?'The picture is one idea, not a real plan.':'That’s one idea, not a real plan.'}</p>
     <div class="wish">${t?`<span class="muted small">Top wish so far</span><b>${esc(LBL.cats[t[0]])}</b><span class="muted small num">${pct(t[1],st.nd)}% of ${st.nd}</span>`:`<span class="muted small">No answers yet. Be the first.</span>`}</div>
     <div class="row">${b.status==='closed'?'<span class="tag">Closed for feedback</span>':`<a class="btn primary" href="#${b.slug}">${answered?'Update my answers':'Weigh in'}</a>`}<a class="btn ghost" href="#${b.slug}-results">See results</a><button type="button" class="btn ghost" data-act="locate" data-v="${b.id}">Show on map</button><button type="button" class="btn ghost" data-act="share" data-v="${b.id}">Share</button></div>
   </div></article>`;
@@ -859,32 +865,32 @@ function viewHome(){
   return `<section class="hero">
     <span class="label">Northern Colorado · Timnath & Windsor</span>
     <h1>What should go here?</h1>
-    <p>Buildings and land around town are for sale, for lease or being planned. Pick an area, then tell buyers, developers and your town what you would actually use. Every result is public.</p>
-    <div class="pledge"><span>No name or address</span><span>About 2 minutes per site</span><span>Results published for everyone</span><span>We share opinions, never your info</span></div>
-    <p class="small"><a href="#about">Why Plotline? For residents and developers →</a></p>
+    <p>Somebody’s going to decide what goes in that empty building. Shouldn’t it be the people who actually live here? Pick a spot and tell buyers, developers and the town what you’d really use. Every result is public.</p>
+    <div class="pledge"><span>No name or address</span><span>About 2 minutes</span><span>Every result is public</span><span>Your opinion, never your info</span></div>
+    <p class="small"><a href="#about">Why this exists →</a></p>
   </section>
   <section class="section">
     <h2>How it works</h2>
     <ol class="steps">
-      <li><span><b>Pick an area</b>, then a building or lot in it, and say what you would want there.</span></li>
-      <li><span><b>Rate one idea</b> we are testing, like a grocery store or a coffee shop, and say how often you would go.</span></li>
-      <li><span><b>Answer a few quick questions</b> about where you live and how you get around. Once, never your name.</span></li>
-      <li><span><b>See the results right away.</b> Filter by neighbors in walking distance, people from Windsor or Fort Collins, trail riders and more.</span></li>
+      <li><span><b>Pick a spot.</b> Choose an area, then a building or lot, and tell us what you’d want there.</span></li>
+      <li><span><b>Rate one idea.</b> A grocery store? Another coffee shop? Score it, and tell us how often you’d actually go.</span></li>
+      <li><span><b>A few quick questions about you.</b> Where you live and how you get around. Once. Never your name.</span></li>
+      <li><span><b>See the results right away.</b> What your block wants vs. Windsor, Fort Collins, the trail crowd and everyone else.</span></li>
     </ol>
   </section>
   <section class="section">
     <h2>Areas</h2>
-    <p class="small muted">Tap an area on the map or below. Each dot is a building or lot open for feedback. The gold line is the Poudre River Trail.</p>
+    <p class="small muted">Tap an area on the map or below. Each dot is a building or lot that’s open for feedback. The gold line is the Poudre River Trail.</p>
     <div id="map" class="map" role="region" aria-label="Map of areas open for feedback"></div>
     <div class="row" style="align-items:center;justify-content:flex-end">${modeSwitch()}</div>
     ${demoBanner()}
     <div class="area-grid">${areaCards}</div>
   </section>
   <section class="section">
-    <div class="cta-card"><div><h3>Want a say in the next project?</h3><p class="small muted">Get a 2-minute survey when something new is proposed near you.</p></div><a class="btn primary" href="#join">Get notified</a></div>
+    <div class="cta-card"><div><h3>Want first say on the next one?</h3><p class="small muted">When something new gets proposed near you, we’ll send you a 2-minute survey. That’s it.</p></div><a class="btn primary" href="#join">Get notified</a></div>
   </section>
   <section class="section">
-    <div class="note"><b>This is an early test version.</b> Listing details come from public commercial listing sites as of November 2026 and may be out of date. Confirm with the listing broker. Developer, owner or city? <a href="#developers">Request a survey for your area</a>.</div>
+    <div class="note"><b>Heads up: this is an early version.</b> Listing details come from public listing sites as of November 2026 and may be out of date, so check with the broker. Developer, owner or city? <a href="#developers">Ask the neighborhood about your project</a>.</div>
   </section>`;
 }
 function viewArea(A){
@@ -893,7 +899,7 @@ function viewArea(A){
   <section class="hero">
     <span class="label">${esc(A.town)} · Area</span>
     <h1>${esc(A.name)}</h1>
-    <p>${esc(A.blurb)} Tell buyers and future business owners what you would actually spend money on.</p>
+    <p>${esc(A.blurb)} Tell the people deciding what you’d actually spend money on.</p>
     <div class="row"><button type="button" class="btn ghost" data-act="share-area" data-v="${A.id}">Share this area</button><a class="btn ghost" href="#report-area-${A.slug}">Area report</a></div>
   </section>
   <section class="section">
@@ -908,7 +914,7 @@ function viewArea(A){
     <div class="cards">${sites.map(siteCard).join('')}</div>
   </section>
   <section class="section">
-    <div class="cta-card"><div><h3>Want a say in the next project?</h3><p class="small muted">Get a 2-minute survey when something new is proposed near you.</p></div><a class="btn primary" href="#join">Get notified</a></div>
+    <div class="cta-card"><div><h3>Want first say on the next one?</h3><p class="small muted">When something new gets proposed near you, we’ll send you a 2-minute survey. That’s it.</p></div><a class="btn primary" href="#join">Get notified</a></div>
   </section>`;
 }
 
@@ -924,7 +930,7 @@ function profileSummary(p){
   return bits.map(esc).join(' · ');
 }
 function viewSurvey(b){
-  if(b.status==='closed'){const A=AREA[b.area];return `<a class="back" href="#area-${A.slug}">\u2190 ${esc(A.name)}</a><section class="hero"><span class="label">Closed for feedback</span><h1>${esc(b.name)}</h1><p>This site is no longer taking answers. Thank you to everyone who weighed in.</p><div class="row"><a class="btn primary" href="#${b.slug}-results">See the results</a></div></section>`;}
+  if(b.status==='closed'){const A=AREA[b.area];return `<a class="back" href="#area-${A.slug}">\u2190 ${esc(A.name)}</a><section class="hero"><span class="label">Closed for feedback</span><h1>${esc(b.name)}</h1><p>This one’s closed. Thanks to everyone who weighed in.</p><div class="row"><a class="btn primary" href="#${b.slug}-results">See the results</a></div></section>`;}
   if(S.draftFor!==b.id)initDraft(b);
   const answered=(S.mine.discovery||{})[b.id]||(S.mine.concepts||{})[b.id];
   const needProfile=!S.mine.profile||S.editProfile;
@@ -934,7 +940,7 @@ function viewSurvey(b){
   <section class="bhead"><span class="tag" style="justify-self:start">${esc(b.tag)}</span><h1 class="lettered"><span class="pin pin-sm" aria-hidden="true"><b>${esc(b.letter)}</b></span><span>${esc(b.name)}</span></h1><p class="muted">${esc(b.size)} · ${esc(b.notes)}</p></section>
   <form id="survey" novalidate>
     <div class="q">
-      <div class="qhead"><span class="step">Step 1 of ${needProfile?3:2}</span><h2>What would you want here?</h2><p class="muted small">Pick up to 3. The suggested ${esc(b.concept.title.toLowerCase())} is just one option. Pick whatever you would actually use.</p></div>
+      <div class="qhead"><span class="step">Step 1 of ${needProfile?3:2}</span><h2>What would you want here?</h2><p class="muted small">Pick up to 3. The ${esc(b.concept.title.toLowerCase())} is just one idea. Pick what you’d actually use.</p></div>
       ${chips('picks',CATS,{multi:true,max:3})}
       <div class="field"><label class="lbl" for="writein">Something else? <em>Optional</em></label><input type="text" id="writein" data-field="writein" maxlength="80" placeholder="e.g. a hardware store" value="${esc(d.writein)}"></div>
       <div class="field"><span class="lbl">How far do you live from here?</span>${chips('dist',DIST)}</div>
@@ -951,10 +957,10 @@ function viewSurvey(b){
       <div class="field"><span class="lbl">What would you spend on a typical visit?</span>${chips('spend',SPEND)}</div>
       <div class="field"><span class="lbl">What would make it a must-stop? <em>Pick any</em></span>${chips('extras',EXTRAS,{multi:true})}</div>
       ${b.custom?`<div class="field sponsor-q"><span class="label">A question from the project sponsor</span>${b.custom.choices.length?`<span class="lbl">${esc(b.custom.q)} <em>Optional</em></span>${chips('custom',b.custom.choices.map(c=>[c,c]))}`:`<label class="lbl" for="custom-text">${esc(b.custom.q)} <em>Optional</em></label><input type="text" id="custom-text" data-field="custom" maxlength="200" value="${esc(d.custom||'')}">`}</div>`:''}
-      <div class="field"><label class="lbl" for="comment">Anything the buyer should hear? <em>Optional. Published without your name after a quick review. Please leave out names and personal details.</em></label><textarea id="comment" data-field="comment" maxlength="500" placeholder="Love the idea, but parking at school pickup is already tough…">${esc(d.comment)}</textarea></div>
+      <div class="field"><label class="lbl" for="comment">Anything the people deciding should hear? <em>Optional. Published without your name after a quick review. Please leave out names and personal details.</em></label><textarea id="comment" data-field="comment" maxlength="500" placeholder="Love the idea, but parking at school pickup is already tough…">${esc(d.comment)}</textarea></div>
     </div>
     ${needProfile?`<div class="q">
-      <div class="qhead"><span class="step">Step 3 of 3 · asked once</span><h2>A little about you</h2><p class="muted small">No name, no address. This lets buyers see what nearby neighbors want compared with visitors from Windsor or Fort Collins.</p></div>
+      <div class="qhead"><span class="step">Step 3 of 3 · asked once</span><h2>A little about you</h2><p class="muted small">No name. No address. This just shows whether the people next door want the same thing as folks driving in from Windsor or Fort Collins.</p></div>
       <div class="field"><span class="lbl">Where do you live?</span>${chips('town',TOWNS)}</div>
       <div class="field"><span class="lbl">How do you usually get around town? <em>Pick any</em></span>${chips('modes',MODES,{multi:true})}</div>
       <div class="field"><span class="lbl">How often do you use the Poudre River Trail?</span>${chips('trail',TRAIL)}</div>
@@ -1020,11 +1026,11 @@ function viewResults(b){
       <span class="label">Narrow down</span>${flagChips}
     </div>
     ${body}
-    <div class="cta-card"><div><h3>Thanks for weighing in.</h3><p class="small muted">Want a say in the next project near you? We will send you a 2-minute survey.</p></div><a class="btn primary" href="#join">Get notified</a></div>
+    <div class="cta-card"><div><h3>Thanks for weighing in.</h3><p class="small muted">Want first say on the next project near you? We’ll send you a 2-minute survey.</p></div><a class="btn primary" href="#join">Get notified</a></div>
     <div class="panel" id="feedback-panel">
-      <h3>What do you think of this idea?</h3>
-      <p class="small muted">We are testing whether neighbors would use something like this. Was it easy? What was confusing? What would make you come back? Anonymous. <a href="#privacy">Privacy policy</a></p>
-      <textarea id="fb" maxlength="1500" placeholder="Honest thoughts welcome…"></textarea>
+      <h3>Be honest. Is this useful?</h3>
+      <p class="small muted">We’re testing whether neighbors would actually use something like this. Easy? Confusing? What would make you come back? Anonymous. <a href="#privacy">Privacy policy</a></p>
+      <textarea id="fb" maxlength="1500" placeholder="Don’t hold back…"></textarea>
       <div class="hp" aria-hidden="true"><label for="hp-fb">Leave this field empty</label><input type="text" id="hp-fb" name="hp-fb" tabindex="-1" autocomplete="off"></div>
       <div class="row"><button type="button" class="btn primary" data-act="feedback">Send feedback</button></div>
     </div>
@@ -1037,18 +1043,24 @@ function viewAbout(){
   return `<section class="hero">
     <span class="label">About Plotline</span>
     <h1>Build what the neighborhood will actually use.</h1>
-    <p>Empty buildings get filled one way or another. Plotline makes sure the people who live here are asked first, and that the people investing here know what will work before they spend a dollar.</p>
+    <p>Empty buildings get filled one way or another. The question is whether anyone asked the people who live next door. Plotline asks first, and shows the people investing here what will work before they spend a dollar.</p>
     <p class="pull">Plotline puts numbers to the conversations neighbors already have at birthday parties and backyard barbecues.</p>
+  </section>
+  <section class="section">
+    <div class="founder"><span class="label">Why I built this</span>
+      <p>I live in Timnath. I’ve also sat in the CFO seat, making the go/no-go calls on where the money goes. Good data makes those calls easy. A guess makes them expensive.</p>
+      <p>Here’s the thing: my neighbors already know what this town needs. Nobody’s writing it down. Plotline does.</p>
+      <p class="founder-sig">Dustin Walsted, founder</p></div>
   </section>
   <div class="about-grid">
     <section class="side">
       <span class="label">For residents</span>
       <h2>Have a say before the lease is signed.</h2>
       <ul class="points">
-        ${item('Get asked early.','Most decisions about what opens on Main Street happen privately, long before a public hearing. Your answers reach buyers and business owners while the choice is still open.')}
-        ${item('Say what is missing.','Nobody needs a sixth coffee chain. If what the area really lacks is a grocery store, a gas station or a place for kids, say so. That is the gap a smart business will fill.')}
-        ${item('Rate the idea and the spot separately.','You might love a drive-thru chicken place but not next to the elementary school at pickup time. Plotline asks about the idea and the location as two different questions.')}
-        ${item('Stay anonymous.','No name, no address. Four quick questions about where you live and how you get around, so results can show what nearby neighbors want compared with visitors.')}
+        ${item('Get asked early.','Most of these decisions happen quietly, long before a public hearing. Your answers get to buyers and business owners while the choice is still open.')}
+        ${item('Say what\u2019s missing.','Nobody needs a sixth coffee chain. If what we really need is a grocery store, a gas station or somewhere for the kids, say so. That\u2019s the gap a smart business fills.')}
+        ${item('Rate the idea and the spot separately.','Love a drive-thru chicken place? Great. Next to the elementary school at pickup time? Different answer. Plotline asks both.')}
+        ${item('Stay anonymous.','No name. No address. A few quick questions about where you live and how you get around, so the results show what neighbors want vs. people driving in.')}
       </ul>
       <div class="row"><a class="btn primary" href="#home">Weigh in on a building</a><a class="btn ghost" href="#join">Get notified about new projects</a></div>
     </section>
@@ -1056,10 +1068,10 @@ function viewAbout(){
       <span class="label">For developers & business owners</span>
       <h2>Know the demand before you build.</h2>
       <ul class="points">
-        ${item('Stop guessing.','A coffee shop is the easy guess. If neighbors drive 15 minutes for groceries or gas, that is the real gap, and the business that fills it has customers on day one.')}
-        ${item('See who your customers are.','Split results by neighbors in walking distance, nearby towns, trail riders, families and time of day. For example: Windsor cyclists on Saturday mornings, and what they would spend.')}
-        ${item('Find problems while they are cheap to fix.','Comments surface traffic, parking and noise concerns early enough to design around them instead of fighting them at a hearing.')}
-        ${item('Show you listened.','Neutral, public results give council and neighbors evidence that the project reflects what the community asked for.')}
+        ${item('Stop guessing.','A coffee shop is the easy guess. But if neighbors drive 15 minutes for groceries or gas, that\u2019s the real gap, and whoever fills it has customers on day one.')}
+        ${item('See who your customers are.','Walkers vs. drivers. Timnath vs. Windsor. Families, trail riders, Saturday mornings. Plus what they\u2019d actually spend.')}
+        ${item('Find problems while they\u2019re cheap to fix.','Traffic, parking and noise show up in the comments early, while you can still design around them. Not at the hearing.')}
+        ${item('Show you listened.','Neutral, public results show council and the neighbors that the project reflects what the community asked for.')}
       </ul>
       <a class="btn primary" href="#developers">See Plotline On Demand</a>
     </section>
@@ -1070,8 +1082,8 @@ function viewAbout(){
   <section class="section">
     <h2>How we keep it fair</h2>
     <ul class="points fair">
-      ${item('Every result is public.','Whoever sponsors a survey cannot hide or edit the results.')}
-      ${item('Neutral questions.','Every building gets the same questions, and every idea is illustrated in the same style so no option looks better just because of the picture.')}
+      ${item('Every result is public.','Whoever pays for a survey can\u2019t hide or edit the results. Period.')}
+      ${item('Neutral questions.','Every site gets the same questions, and every idea gets the same style of picture, so nothing wins just because it looks prettier.')}
       ${item('No personal information in answers.','Surveys never ask for names or addresses. Comments are published without who wrote them.')}
       ${item('Your contact info stays with us.','If you sign up for notifications, your email or phone is kept separate from your answers and is never shared with developers.')}
       ${item('Small groups are flagged.','Any filter with fewer than 10 people is marked as a hint, not a result.')}
@@ -1083,8 +1095,8 @@ function viewJoin(){
   const towns=TOWNS.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');
   return `<section class="hero">
     <span class="label">Resident panel</span>
-    <h1>Be on call for your neighborhood.</h1>
-    <p>When someone proposes a new business or project near you, we will send you a 2-minute survey so your voice counts before decisions are made.</p>
+    <h1>Get first say on what gets built near you.</h1>
+    <p>When someone proposes a new business or project near you, we’ll send you a 2-minute survey. Your voice counts before the decision gets made, not after the ribbon cutting.</p>
     <div class="pledge"><span>About 1\u20132 surveys a month</span><span>Only projects near you</span><span>Your info is never sold or shared</span></div>
   </section>
   <section class="section">
@@ -1110,16 +1122,21 @@ function viewDevelopers(){
   return `<section class="hero">
     <span class="label">Plotline On Demand</span>
     <h1>Ask the neighborhood before you build.</h1>
-    <p>Resident surveys on demand for developers, brokers and businesses. Tell us about your project and how many residents you need to hear from. We handle the rest.</p>
+    <p>Before you sign the lease or break ground, find out if the neighborhood actually wants it. Tell us about the project and how many residents you need to hear from. We handle the rest.</p>
     <div class="row"><button type="button" class="btn primary" data-act="to-request">Request a survey</button><a class="btn ghost" href="#home">See a live example</a></div>
+  </section>
+  <section class="section">
+    <div class="founder"><span class="label">From the founder</span>
+      <p>I’ve been the CFO making go/no-go calls on spend, including taking a company through a sale to private equity. This is the data I wanted on my desk before making those calls: who actually wants it, how often they’d show up and what they’d spend.</p>
+      <p class="founder-sig">Dustin Walsted, founder</p></div>
   </section>
   <section class="section">
     <h2>How it works</h2>
     <ol class="steps">
-      ${step('Tell us about the project.','The address, what you are considering, and any renderings or site plans.')}
-      ${step('We write neutral questions.','Same format residents already know: what they want there, how they rate your idea and the location, how often they would go and what they would spend. You review it for accuracy.')}
-      ${step('We reach residents.','We notify our resident panel near your site, then add postcards, QR signs on the property and local ads until we reach your target.')}
-      ${step('You get the results.','Live results as answers come in, split by distance, town, household and travel habits, plus the themes in residents\u2019 comments.')}
+      ${step('Tell us about the project.','The address, what you\u2019re thinking, and any renderings or site plans.')}
+      ${step('We write neutral questions.','The same format residents already know: what they want there, how they rate your idea and the location, how often they\u2019d go and what they\u2019d spend. You check it for accuracy, not spin.')}
+      ${step('We reach residents.','Our resident panel near your site gets it first. Then postcards, QR signs on the property and local ads until we hit your number.')}
+      ${step('You get the results.','Live as answers come in, split by distance, town, household and how people get around, plus what keeps coming up in the comments.')}
     </ol>
   </section>
   <section class="section">
@@ -1134,7 +1151,7 @@ function viewDevelopers(){
       <div class="tier"><span class="label">Town-wide</span><b class="num">1,000+</b><span>residents</span><p class="small muted">The whole town, with nearby neighbors broken out. Best for a new restaurant, grocery or larger site.</p></div>
       <div class="tier"><span class="label">Regional</span><b class="num">5,000+</b><span>residents</span><p class="small muted">Timnath plus Windsor, Severance and east Fort Collins. Best for regional retail and multi-use projects.</p></div>
     </div>
-    <p class="small muted">Pricing depends on reach and timeline. We quote it up front.</p>
+    <p class="small muted">Pricing depends on reach and timeline. You’ll get a quote up front. No surprises.</p>
   </section>
   <section class="section">
     <h2>The ground rules</h2>
@@ -1142,13 +1159,13 @@ function viewDevelopers(){
     <ul class="points fair">
       ${item('You see results first.','You get a 14-day head start to review the results before they are published.')}
       ${item('Results are then public.','Every survey\u2019s results are published. Sponsors cannot hide or edit them.')}
-      ${item('You respond publicly.','You reply to the top concerns residents raise. That reply is what turns critics into customers.')}
+      ${item('You respond publicly.','You reply to the top concerns residents raise. Done right, that reply turns critics into customers.')}
       ${item('You buy opinions, not data.','You get combined, segmented results and anonymous comments. Never names, contact info or individual answers. We do not sell resident data to anyone.')}
     </ul>
   </section>
   <section class="section" id="request">
     <div class="q">
-      <div class="qhead"><span class="label">Plotline On Demand</span><h2>Request a survey</h2><p class="muted small">We will get back to you with a plan and a quote. <a href="#privacy">Privacy policy</a></p></div>
+      <div class="qhead"><span class="label">Plotline On Demand</span><h2>Request a survey</h2><p class="muted small">We’ll come back with a plan and a quote. <a href="#privacy">Privacy policy</a></p></div>
       <div class="field"><label class="lbl" for="r-name">Your name and company</label><input type="text" id="r-name" maxlength="120" autocomplete="name"></div>
       <div class="field"><label class="lbl" for="r-contact">Email or phone</label><input type="text" id="r-contact" maxlength="120" autocomplete="email"></div>
       <div class="field"><label class="lbl" for="r-prop">Project address</label><input type="text" id="r-prop" maxlength="160" placeholder="e.g. 4100 Main St, Timnath"></div>
@@ -1482,7 +1499,7 @@ document.addEventListener('click',e=>{
     if(zip&&!/^\d{5}$/.test(zip))return fail('ZIP code should be 5 digits.');
     err.hidden=true; act.disabled=true; act.textContent='Signing you up\u2026';
     const payload={email,phone,sms,town:LBL.towns[town]||town,zip,near,source:'join page',hp:hpVal('hp-join')};
-    const done=()=>{const f=document.getElementById('join-form');if(f)f.innerHTML='<div class="qhead"><h2>You\u2019re on the list.</h2><p class="muted">We will reach out when there is a new project near you. Thanks for speaking up for your neighborhood.</p></div><div class="row"><a class="btn primary" href="#home">Weigh in on a building now</a></div>';toast('You are on the list.')};
+    const done=()=>{const f=document.getElementById('join-form');if(f)f.innerHTML='<div class="qhead"><h2>You\u2019re on the list.</h2><p class="muted">We\u2019ll reach out when there\u2019s something new near you. Thanks for speaking up.</p></div><div class="row"><a class="btn primary" href="#home">Weigh in on a building now</a></div>';toast('You are on the list.')};
     gs('joinPanel',payload).then(done).catch(()=>{
       const text='[Panel signup] Email: '+email+' | Mobile: '+phone+' | Text consent: '+(sms?'yes':'no')+' | Town: '+payload.town+' | ZIP: '+zip+' | Near: '+near;
       gs('submitFeedback',{rid:'',text,hp:payload.hp}).then(done).catch(()=>{act.disabled=false;act.textContent='Notify me';toast('Could not sign you up. Please try again.')});
